@@ -154,7 +154,7 @@ Um plugin novo entra como pasta irmã em `plugins/`, com o próprio `plugin.json
 ## Limites conhecidos
 
 - **Só onde o plugin está instalado.** A instalação de usuário vale para a máquina em que foi feita. Para as sessões na nuvem (claude.ai/code), o plugin precisa ser adicionado à conta em claude.ai/customize/plugins.
-- **Repositório privado pede acesso.** Para outra pessoa instalar o plugin, ela precisa poder ler este repositório. Em repositório de conta pessoal, o GitHub só oferece acesso com permissão de escrita; numa organização, dá para dar só leitura.
+- **O catálogo tem um nome fixo.** Os comandos de instalação usam o catálogo `btrazzini`. Quem fizer um fork e quiser publicar o próprio catálogo troca o `name` do `.claude-plugin/marketplace.json` e, nos comandos, o `btrazzini` pelo nome novo e pelo endereço do fork.
 - **O comando chama pelo prefixo.** As skills são `/tarefa:inicio`, `/tarefa:pronto` e assim por diante. Um projeto que ainda tem skills próprias com os mesmos nomes (`/pronto`, `/inicio`) continua com elas funcionando lado a lado, e os documentos dele podem ainda citar os nomes antigos.
 - **Uma mensagem de outra sessão não abre a skill.** As skills só começam quando a pessoa escreve o comando. Para pedir a uma sessão que rode uma delas, mande o caminho do `SKILL.md` instalado, em `~/.claude/plugins/cache/btrazzini/tarefa/<versão>/skills/`.
 - **O modo autônomo puxa para seguir direto.** Em modo autônomo ou com permissões automáticas, uma sessão tende a não parar na aprovação. A regra é explícita na skill; se ainda assim ela seguir, a regra precisa ficar mais firme.
