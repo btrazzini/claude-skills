@@ -135,6 +135,8 @@ Se a PR trouxe migration, avise que o banco local pede `artisan migrate`.
 
 Tudo o que o arquivo não diz segue o padrão da skill.
 
+Este repositório também usa o próprio plugin: o comportamento dele está em [`.claude/comportamento/`](.claude/comportamento/), e cada mudança nas skills é entregue com o `/tarefa:pronto`.
+
 ### Mudar o plugin
 
 1. Edite a skill em `plugins/tarefa/skills/`.
