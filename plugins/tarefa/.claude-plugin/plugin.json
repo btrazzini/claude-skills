@@ -1,0 +1,7 @@
+{
+  "name": "tarefa",
+  "description": "O ciclo de uma tarefa em qualquer projeto: inicio, pronto, rascunho e arquivar. O fluxo mora aqui; o comportamento de cada projeto mora em .claude/comportamento/<skill>.md dentro dele.",
+  "author": {
+    "name": "btrazzini"
+  }
+}
