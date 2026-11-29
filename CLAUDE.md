@@ -7,6 +7,9 @@ com os plugins `tarefa` (`plugins/tarefa/`) e `repositorio` (`plugins/repositori
   de uma máquina ou e-mail: nem nas skills, nem no README, nem em commit ou PR. Os exemplos usam
   nomes neutros (`Admin`, `fulano/`). A conferência é a leitura do diff, nunca uma lista de
   palavras proibidas, que exporia justamente o que se quer esconder.
+- **O porquê está no README.** Antes de mudar uma skill, leia "O problema", "A motivação" e
+  "No que ele acredita" no `README.md`. Uma mudança que contraria uma dessas crenças muda o
+  README na mesma PR, com o motivo.
 - **A cópia em uso é outra.** As sessões usam o plugin instalado, e não esta pasta. Uma edição aqui
   só vale depois do merge e do `claude plugin update <plugin>@btrazzini`. Para testar antes:
   `claude --plugin-dir plugins/<plugin>`.
