@@ -160,6 +160,6 @@ O usuário já viu, ou já aprovou, os textos. O fechamento não os repete nem n
 - **Não arquive ainda:** e o motivo, quando sobrou pendência do usuário. Sem botão de arquivar.
 - **Não fiz o merge:** e o motivo, quando um **Pare** interrompeu. A PR, se aberta, fica aberta.
 
-O clique em "Arquivar" faz o agente seguir a skill `tarefa:arquivar` (`${CLAUDE_PLUGIN_ROOT}/skills/arquivar/SKILL.md`), que limpa as sobras antes de arquivar. A ação nativa `archive` do `wrap_up` fica de fora, porque o app a recusa em parte das vezes e porque ela arquiva sem a limpeza. Sem a pergunta, o `wrap_up` não desenha botão nenhum. Sem o `wrap_up` (no celular, por exemplo), a linha vale como texto, e o usuário escreve `/tarefa:arquivar`.
+O clique em "Arquivar" faz o agente seguir a skill `tarefa:arquivar` (`${CLAUDE_PLUGIN_ROOT}/skills/arquivar/SKILL.md`), que limpa as sobras antes de arquivar. O rótulo de um botão nunca leva barra, nem num **Fechamento** declarado: o clique chega como mensagem comum, e "/tarefa:arquivar" viraria "/ arquivar", sem abrir a skill. A ação nativa `archive` do `wrap_up` fica de fora, porque o app a recusa em parte das vezes e porque ela arquiva sem a limpeza. Sem a pergunta, o `wrap_up` não desenha botão nenhum. Sem o `wrap_up` (no celular, por exemplo), a linha vale como texto, e o usuário escreve `/tarefa:arquivar`.
 
 O Auto-fix do CI não é oferecido. A próxima tarefa, mesmo a continuação desta, nasce em uma branch nova a partir da `origin/main`.
