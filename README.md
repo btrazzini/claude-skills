@@ -135,11 +135,13 @@ Se a PR trouxe migration, avise que o banco local pede `artisan migrate`.
 
 Tudo o que o arquivo não diz segue o padrão da skill.
 
+Este repositório também usa o próprio plugin: o comportamento dele está em [`.claude/comportamento/`](.claude/comportamento/), e cada mudança nas skills é entregue com o `/tarefa:pronto`.
+
 ### Mudar o plugin
 
 1. Edite a skill em `plugins/tarefa/skills/`.
 2. Teste sem instalar: `claude --plugin-dir <este repositório>/plugins/tarefa`.
-3. Valide com `claude plugin validate .`, commite e faça o push na `main`.
+3. Entregue com o `/tarefa:pronto`, que valida com `claude plugin validate .`, abre a PR e faz o squash merge na `main`.
 4. Atualize a instalação:
    ```bash
    claude plugin marketplace update btrazzini
