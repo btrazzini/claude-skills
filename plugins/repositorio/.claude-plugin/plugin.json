@@ -1,0 +1,8 @@
+{
+  "name": "repositorio",
+  "description": "Manutenção do repositório git local: a faxina segura de worktrees, branches locais e stashes, sem perder trabalho e sem tocar no remoto. O comportamento de cada projeto mora em .claude/comportamento/faxinar.md dentro dele.",
+  "author": {
+    "name": "btrazzini"
+  },
+  "license": "MIT"
+}

@@ -2,7 +2,12 @@
 
 **Escreva `/tarefa:inicio` em qualquer projeto. O jeito de trabalhar é o mesmo em todos, e o que é de cada projeto fica nele.**
 
-Este repositório é um catálogo de plugins do Claude Code. O plugin `tarefa` cuida do ciclo de uma tarefa de programação: abrir com o plano certo, entregar a PR do jeito que o projeto pede, guardar em rascunho quando ainda não é a hora do merge e fechar a conversa sem deixar sobras.
+Este repositório é um catálogo de plugins do Claude Code, com dois plugins:
+
+- **`tarefa`** cuida do ciclo de uma tarefa de programação: abrir com o plano certo, entregar a PR do jeito que o projeto pede, guardar em rascunho quando ainda não é a hora do merge e fechar a conversa sem deixar sobras.
+- **`repositorio`** cuida da manutenção do repositório local: a faxina de worktrees, branches e stashes que as tarefas deixaram, sem perder trabalho.
+
+A maior parte deste README fala do `tarefa`. O `repositorio` tem a sua seção, mais abaixo.
 
 ## O problema
 
@@ -78,6 +83,7 @@ Num projeto que entrega direto, o mesmo `/tarefa:pronto` não pergunta nada: rod
    ```bash
    claude plugin marketplace add btrazzini/claude-skills
    claude plugin install tarefa@btrazzini --scope user
+   claude plugin install repositorio@btrazzini --scope user   # opcional: a faxina
    ```
    No app do Claude, também dá pelo botão `+` ao lado do campo de mensagem, em "Add plugins".
 2. **Declare o comportamento do projeto**, em `.claude/comportamento/inicio.md`, `pronto.md` e `arquivar.md` (o `rascunho.md` é opcional). Escreva só o que difere do padrão, com os títulos de seção que o passo 0 de cada skill lista.
@@ -139,17 +145,40 @@ Este repositório também usa o próprio plugin: o comportamento dele está em [
 
 ### Mudar o plugin
 
-1. Edite a skill em `plugins/tarefa/skills/`.
-2. Teste sem instalar: `claude --plugin-dir <este repositório>/plugins/tarefa`.
+1. Edite a skill em `plugins/<plugin>/skills/`.
+2. Teste sem instalar: `claude --plugin-dir <este repositório>/plugins/<plugin>`.
 3. Entregue com o `/tarefa:pronto`, que valida com `claude plugin validate .`, abre a PR e faz o squash merge na `main`.
 4. Atualize a instalação:
    ```bash
    claude plugin marketplace update btrazzini
    claude plugin update tarefa@btrazzini
+   claude plugin update repositorio@btrazzini
    ```
    O `plugin.json` não tem `version` de propósito: cada push conta como versão nova. A mudança vale nas sessões abertas depois.
 
 Um plugin novo entra como pasta irmã em `plugins/`, com o próprio `plugin.json`, e uma linha no `marketplace.json`.
+
+## O plugin `repositorio`
+
+Com o tempo, um repositório acumula o que as tarefas deixam: worktrees de sessões que acabaram, branches já mergeadas por squash, stashes esquecidos. O `/tarefa:arquivar` limpa a worktree da própria sessão; o `/repositorio:faxinar` varre o resto.
+
+A faxina segue um critério só: **nada sai se for a única cópia de um trabalho.** Ela anda em fases, cada uma com a sua confirmação:
+
+1. **Inventário**, somente leitura: um script classifica cada worktree, branch e stash como `SEGURO`, `REVISAR`, `EM_USO` ou `RECENTE`. Ele entende squash merge, comparando a ponta da branch com a da PR mergeada, e o que é duvidoso é investigado antes de ir para a lista.
+2. **Worktrees**, 3. **branches locais** e 4. **stashes**: o que você aprovar sai, com uma fotografia das referências antes, para qualquer branch poder voltar.
+5. **A limpeza do projeto**, quando ele declara um script próprio.
+6. **Relatório**, com o espaço liberado e, como sugestão, os comandos para limpar o remoto.
+
+Uma worktree com sessão aberta nela nunca sai: a faxina pergunta ao app quais sessões estão abertas, e só você libera. Ela nunca apaga nada no remoto, não faz push e não mexe em arquivo versionado.
+
+O comportamento do projeto mora em `.claude/comportamento/faxinar.md`, todo opcional:
+
+| Seção | O que declara | Padrão sem a seção |
+|---|---|---|
+| Base | a branch remota que conta como entregue | a `origin/HEAD`, ou a `origin/main` |
+| Proteger | o que nunca sai (uma segunda checkout, worktrees de outra ferramenta, branches de longa duração) | nada além das regras da skill |
+| Limpeza do projeto | um script do projeto para rodar depois das fases | nenhum |
+| Regras | o que vale só neste projeto | nada |
 
 ## Limites conhecidos
 
