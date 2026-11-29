@@ -157,3 +157,7 @@ Um plugin novo entra como pasta irmã em `plugins/`, com o próprio `plugin.json
 - **Uma mensagem de outra sessão não abre a skill.** As skills só começam quando a pessoa escreve o comando. Para pedir a uma sessão que rode uma delas, mande o caminho do `SKILL.md` instalado, em `~/.claude/plugins/cache/btrazzini/tarefa/<versão>/skills/`.
 - **O modo autônomo puxa para seguir direto.** Em modo autônomo ou com permissões automáticas, uma sessão tende a não parar na aprovação. A regra é explícita na skill; se ainda assim ela seguir, a regra precisa ficar mais firme.
 - **A limpeza do projeto pode pedir permissão.** Um script de limpeza rodado pelo `/tarefa:arquivar` passa pelas permissões da sessão. Para ele rodar sem perguntar, libere o comando nas permissões do projeto.
+
+## Licença
+
+[MIT](LICENSE): use, copie, altere e redistribua estas skills, com fins comerciais ou não, desde que mantenha o aviso da licença, que credita a origem. Se construir algo em cima delas, um link de volta para este repositório é bem-vindo.
