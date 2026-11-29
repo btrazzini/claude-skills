@@ -97,7 +97,9 @@ Trabalhe etapa por etapa, pelo **Trabalho** do comportamento. O push e a pull re
 
 Sem **Fechamento** declarado, quando o trabalho terminar, o turno fecha com o `wrap_up` do app e uma destas linhas, em negrito e sozinha:
 
-- **Terminei. Nada ficou pendente. Pode fechar com /tarefa:pronto ou /tarefa:rascunho.** O `wrap_up` pergunta "Entregamos como pronto ou como rascunho?", com os botões "Usar /tarefa:pronto" e "Usar /tarefa:rascunho". O clique faz o agente seguir a skill citada.
+- **Terminei. Nada ficou pendente. Pode fechar com /tarefa:pronto ou /tarefa:rascunho.** O `wrap_up` pergunta "Entregamos como pronto ou como rascunho?", com os botões "Entregar pronto" e "Entregar rascunho".
 - **Ainda não terminou. Falta:** e no máximo três itens, só o que depende do usuário ou do trabalho, sem pergunta e sem botão.
 
 A primeira linha só vale sem nada pendente, porque a ausência dela é o aviso de que ainda não dá para fechar.
+
+**O botão não leva barra.** O clique manda o rótulo como uma mensagem comum, e não como comando: um rótulo como "Usar /tarefa:pronto" chega partido ("/ pronto") e não abre skill nenhuma. Por isso o rótulo diz a intenção, e o agente segue a skill pelo arquivo: "Entregar pronto" é `${CLAUDE_PLUGIN_ROOT}/skills/pronto/SKILL.md`, e "Entregar rascunho" é `${CLAUDE_PLUGIN_ROOT}/skills/rascunho/SKILL.md`. O clique vale como o comando escrito, com a mesma **Aprovação** do projeto. Um **Fechamento** declarado pelo projeto segue a mesma regra.
