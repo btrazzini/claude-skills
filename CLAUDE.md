@@ -10,7 +10,7 @@ com os plugins `tarefa` (`plugins/tarefa/`) e `repositorio` (`plugins/repositori
 - **O porquê está nos documentos.** Antes de mudar uma skill, leia "Por que existe" no
   `README.md` e as crenças em `docs/crencas.md`. Uma mudança que contraria uma crença muda o
   `docs/crencas.md` na mesma PR, com o motivo. O README é a porta de entrada, curto; a mecânica
-  mora em `docs/` e, a da faxina, no `plugins/repositorio/README.md`.
+  mora em `docs/`, e a da faxina, no `plugins/repositorio/README.md`.
 - **A cópia em uso é outra.** As sessões usam o plugin instalado, e não esta pasta. Uma edição aqui
   só vale depois do merge e do `claude plugin update <plugin>@btrazzini`. Para testar antes:
   `claude --plugin-dir plugins/<plugin>`.
