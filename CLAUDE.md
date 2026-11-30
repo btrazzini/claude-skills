@@ -15,7 +15,9 @@ com os plugins `tarefa` (`plugins/tarefa/`) e `repositorio` (`plugins/repositori
   `claude --plugin-dir plugins/<plugin>`.
 - **As skills dependem umas das outras.** O `/tarefa:rascunho` lê o `/tarefa:pronto`, e o
   fechamento do pronto chama o `/tarefa:arquivar`, e o `/repositorio:faxinar` limpa o que o arquivar
-  deixa. As tabelas de seções do `README.md` acompanham o passo 0 de cada `SKILL.md`.
+  deixa. O `/tarefa:arquiteto` segue a partida do `/tarefa:inicio` e entrega pelo pronto, e por
+  isso os números de passo que ele cita do inicio mudam junto. As tabelas de seções do
+  `README.md` acompanham o passo 0 de cada `SKILL.md`.
 - **Um padrão novo muda quem não declarou nada.** Os projetos que usam o plugin seguem o padrão
   de cada seção que não declaram. Diga na PR o que muda para eles.
 - **Toda mudança entra por PR**, com o `/tarefa:pronto`. O resto está em `.claude/comportamento/`.

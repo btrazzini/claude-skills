@@ -4,7 +4,7 @@
 
 Este repositório é um catálogo de plugins do Claude Code, com dois plugins:
 
-- **`tarefa`** cuida do ciclo de uma tarefa de programação: abrir com o plano certo, entregar a PR do jeito que o projeto pede, guardar em rascunho quando ainda não é a hora do merge e fechar a conversa sem deixar sobras.
+- **`tarefa`** cuida do ciclo de uma tarefa de programação: abrir com o plano certo, entregar a PR do jeito que o projeto pede, guardar em rascunho quando ainda não é a hora do merge e fechar a conversa sem deixar sobras. Para o trabalho que pega uma área inteira, ele conduz uma rodada de arquiteto.
 - **`repositorio`** cuida da manutenção do repositório local: a faxina de worktrees, branches e stashes que as tarefas deixaram, sem perder trabalho.
 
 A maior parte deste README fala do `tarefa`. O `repositorio` tem a sua seção, mais abaixo.
@@ -39,6 +39,16 @@ Quatro skills, na ordem em que uma tarefa acontece:
 3. **Ou guarde em rascunho.** O `/tarefa:rascunho` faz exatamente o mesmo que o pronto, mas a PR sobe como rascunho, para o revisor saber que o merge ainda espera.
 4. **Feche.** O `/tarefa:arquivar` confere se nada ficou sem entregar, roda a limpeza do projeto, remove a worktree e a branch já entregues e arquiva a conversa.
 
+Quando o trabalho é uma área inteira (as telas de um assunto, uma pasta, um fluxo que cresceu sem plano), o `/tarefa:arquiteto` abre a tarefa como o inicio, mas no lugar do plano faz uma rodada:
+
+- um time de subagentes audita a área por ângulos (camadas, desenho, o navegador, o crescimento, a segurança);
+- o contrato, com as decisões numeradas, espera o seu OK antes do código, sempre;
+- a execução sai em commits de uma PR só, com cada diff lido antes do commit;
+- a verificação termina com uma revisão de contexto novo do diff inteiro e o confronto do contrato com o diff;
+- o que ficou de fora vira issue, com a ordem em que elas devem ser feitas.
+
+A entrega é pelo `/tarefa:pronto` ou pelo `/tarefa:rascunho`, como você escolher. O que a rodada ensina sobre conduzir uma rodada mora em `~/.claude/arquiteto/aprendizados.md`, fora dos projetos, e vale para todos.
+
 ## No que ele acredita
 
 - **O projeto decide.** Se a entrega pede aprovação, se o merge é automático, qual comando é o portão: tudo isso é do projeto. *Por quê:* a regra de um projeto deve mudar pela revisão de quem cuida dele, e não por uma atualização de fora.
@@ -49,12 +59,13 @@ Quatro skills, na ordem em que uma tarefa acontece:
 - **O plano fica na PR, não na `main`.** O plano entra no commit da entrega e, na última PR, sai num commit próprio. *Por quê:* a aba de commits da PR guarda o que foi planejado, e a `main` não acumula planos que já acabaram.
 - **O portão não se afrouxa.** A falha causada pela tarefa é corrigida; a que não é dela para tudo e é mostrada a quem pediu.
 - **A conferência é local.** O padrão não espera CI: o portão de cada projeto roda na própria sessão, antes do push.
+- **Quem audita não recebe o veredito de antes.** O arquiteto não guarda dossiê da área, e os auditores não leem as conclusões de rodadas anteriores. *Por quê:* quem recebe um veredito volta confirmando, e o defeito que a rodada anterior não viu continua escondido. O que passa de uma rodada para a outra são os documentos da área, escritos como decisão do projeto.
 - **Sigilo quando o projeto pede.** Um projeto pode declarar que o conteúdo dos arquivos nunca aparece, nem no chat, nem no commit, nem na PR, e as conferências passam a usar só os nomes.
 
 ## O que ele não é
 
 - **Não é uma CI.** Ele roda na sua sessão, com o portão que o projeto declara.
-- **Não substitui o `CLAUDE.md`.** As regras gerais de cada projeto continuam lá; o comportamento só diz como estas quatro skills se encaixam nelas.
+- **Não substitui o `CLAUDE.md`.** As regras gerais de cada projeto continuam lá; o comportamento só diz como estas skills se encaixam nelas.
 - **Não decide pelo projeto.** Ele não muda a política de merge nem a de aprovação de ninguém: lê e segue.
 
 ## Uma tarefa com o plugin
@@ -86,8 +97,8 @@ Num projeto que entrega direto, o mesmo `/tarefa:pronto` não pergunta nada: rod
    claude plugin install repositorio@btrazzini --scope user   # opcional: a faxina
    ```
    No app do Claude, também dá pelo botão `+` ao lado do campo de mensagem, em "Add plugins".
-2. **Declare o comportamento do projeto**, em `.claude/comportamento/inicio.md`, `pronto.md` e `arquivar.md` (o `rascunho.md` é opcional). Escreva só o que difere do padrão, com os títulos de seção que o passo 0 de cada skill lista.
-3. **Use.** `/tarefa:inicio <a tarefa>` para abrir, `/tarefa:pronto` ou `/tarefa:rascunho` para entregar, `/tarefa:arquivar` para fechar.
+2. **Declare o comportamento do projeto**, em `.claude/comportamento/inicio.md`, `pronto.md` e `arquivar.md` (o `rascunho.md` é opcional). Escreva só o que difere do padrão, com os títulos de seção que o passo 0 de cada skill lista. O `arquiteto.md` também é opcional.
+3. **Use.** `/tarefa:inicio <a tarefa>` para abrir, `/tarefa:arquiteto <a área>` para uma área inteira, `/tarefa:pronto` ou `/tarefa:rascunho` para entregar, `/tarefa:arquivar` para fechar.
 
 ## Como funciona, em detalhe
 
@@ -100,8 +111,9 @@ este repositório                                  cada projeto
     .claude-plugin/plugin.json                        pronto.md    ao entregar (e em rascunho)
     skills/inicio/SKILL.md   ──lê no passo 0──▶       rascunho.md  só o que muda no rascunho
     skills/pronto/SKILL.md                            arquivar.md  a limpeza do projeto
-    skills/rascunho/SKILL.md
+    skills/rascunho/SKILL.md                          arquiteto.md o que é do projeto numa rodada
     skills/arquivar/SKILL.md
+    skills/arquiteto/SKILL.md
 ```
 
 Cada skill começa lendo o comportamento da pasta da sessão e, se ela ainda não o tem, o da pasta principal do repositório. Por isso, uma sessão aberta dentro da worktree da tarefa lê o comportamento daquela branch.
@@ -114,6 +126,7 @@ Cada skill começa lendo o comportamento da pasta da sessão e, se ela ainda nã
 | `pronto` | Aprovação (`sugere` ou `direta`), Comandos, Antes de entregar, Portão, Branch, Commit e título, Corpo da PR, Plano da tarefa, CI, Merge (`nunca`, `a pedido` ou `direto`), Depois do merge, Fechamento, Regras | sugere, sem portão, sem CI, sem merge |
 | `rascunho` | as mesmas do `pronto`, só com o que muda | segue o `pronto.md` |
 | `arquivar` | Limpeza, Sessões velhas, Regras | `git worktree prune` e a remoção da worktree entregue |
+| `arquiteto` | Fundamentos, Contextos, Donos das peças, Fundação, Áreas, Ângulos, Verificação, Executor, Entrega, Regras | o `CLAUDE.md` como fundamento, um contexto só, os ângulos da skill, o Portão do `pronto.md` como verificação, os subagentes da sessão e uma PR única |
 
 A tabela completa, com o que cada seção quer dizer, está no passo 0 de cada `SKILL.md`.
 
