@@ -8,7 +8,7 @@
     {
       "name": "tarefa",
       "source": "./plugins/tarefa",
-      "description": "O ciclo de uma tarefa em qualquer projeto: inicio, pronto, rascunho e arquivar."
+      "description": "O ciclo de uma tarefa em qualquer projeto: inicio, pronto, rascunho e arquivar, e a rodada de arquiteto para uma área inteira."
     },
     {
       "name": "repositorio",
