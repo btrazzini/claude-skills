@@ -6,7 +6,7 @@
 
 ## Antes de entregar
 
-- **O README acompanha as skills:** as tabelas de seções ("O que cada arquivo pode declarar" e a da seção do `repositorio`) têm as mesmas seções e os mesmos padrões que o passo 0 de cada `SKILL.md`, e o que o README descreve bate com o que as skills fazem.
+- **A documentação acompanha as skills:** as tabelas de seções ("O que cada arquivo pode declarar", no `docs/comportamento.md`, e a do `plugins/repositorio/README.md`) têm as mesmas seções e os mesmos padrões que o passo 0 de cada `SKILL.md`, e o que o `README.md`, o `docs/` e o `plugins/repositorio/README.md` descrevem bate com o que as skills fazem. Os links entre eles abrem.
 - **O conteúdo é genérico:** o repositório é público, então o diff não cita nome de projeto, de empresa ou de pessoa, nem data, caminho de uma máquina ou e-mail. Confira lendo o diff inteiro (`git diff origin/main...HEAD`), e não por uma lista de palavras, porque uma lista exporia justamente os nomes que se quer esconder. Os exemplos usam nomes neutros (`Admin`, `fulano/`).
 
 ## Portão
