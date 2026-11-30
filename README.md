@@ -32,7 +32,7 @@ Num projeto que entrega direto, o mesmo `/tarefa:pronto` não pergunta nada: rod
 
 | Comando | O que faz |
 | --- | --- |
-| `/tarefa:inicio` | Abre a tarefa: cria a branch, lê o que o projeto pede, faz o diagnóstico e escreve o plano |
+| `/tarefa:inicio` | Abre a tarefa: prepara a branch, lê o que o projeto pede, faz o diagnóstico e escreve o plano |
 | `/tarefa:pronto` | Entrega: roda a conferência do projeto (os testes, por exemplo), commita, abre a PR e, quando o projeto deixa, faz o merge |
 | `/tarefa:rascunho` | O mesmo que o pronto, mas a PR sobe como rascunho |
 | `/tarefa:arquivar` | Fecha: confere que nada ficou sem entregar, remove a worktree já entregue e arquiva a conversa |
@@ -41,7 +41,7 @@ Num projeto que entrega direto, o mesmo `/tarefa:pronto` não pergunta nada: rod
 
 ## Começar
 
-Precisa do [Claude Code](https://code.claude.com/docs/en/overview) e, para as PRs, de um repositório no GitHub com o [`gh`](https://cli.github.com) autenticado.
+Precisa do [Claude Code](https://code.claude.com/docs/en/overview) e de um repositório no GitHub, com a branch principal `main` e o [`gh`](https://cli.github.com) autenticado.
 
 1. **Instale**, uma vez por máquina:
    ```bash
