@@ -2,7 +2,7 @@
 name: sentry
 description: Investiga um erro de produção reportado no Sentry, pelo MCP do Sentry, em qualquer projeto. Lista os erros, espera o usuário escolher, lê o stacktrace inteiro, cruza com o código e separa bug do código, falha de um serviço de fora e ruído. Quando a causa pede correção, segue o rito do /tarefa:inicio. Escrever no Sentry (resolver, atribuir, ignorar) só com o OK do usuário. O que é só do projeto mora em .claude/comportamento/sentry.md dentro dele.
 disable-model-invocation: true
-argument-hint: [o link, o id ou a descrição de um erro]
+argument-hint: <o link, o id ou um trecho do erro, ou nada>
 ---
 
 # Investigar um erro do Sentry
@@ -11,7 +11,7 @@ O ponto de partida é o que veio junto do comando: $ARGUMENTS
 
 Pode ser o link ou o id de uma issue, um trecho da mensagem de erro, ou nada. Sem nada, a investigação começa pela lista do passo 2.
 
-Listar erros é uma chamada trivial. O valor desta skill é o rito: do erro reportado ao código lido, e da causa provada ao fix entregue pelo fluxo normal do projeto, sem mexer no painel que o time vê sem o OK de alguém.
+Listar erros é uma chamada trivial. O valor desta skill é o rito: do erro reportado ao código lido, e da causa provada à correção entregue pelo fluxo normal do projeto. O painel que o time vê só muda com o OK do usuário.
 
 ## 0. O comportamento do projeto
 
@@ -37,7 +37,7 @@ O shell não guarda variáveis de um comando para o outro: todo comando que usa 
 
 ## 1. A conexão
 
-As ferramentas do Sentry vêm de um servidor MCP: o do `.mcp.json` do projeto (`mcp__sentry__*`) ou um conector da conta, com outro prefixo. Procure-as pelo `ToolSearch` com a palavra `sentry`, carregando de uma vez as que o rito usa (a busca de issues, a leitura de um recurso, a busca de eventos e, para descobrir a organização, as de organizações e projetos).
+As ferramentas do Sentry vêm de um servidor MCP: o do `.mcp.json` do projeto (`mcp__sentry__*`) ou um conector da conta, com outro prefixo. Procure-as pelo `ToolSearch`, pela palavra `sentry` ou pelo que fazem (o nome de um conector não traz `sentry`), e carregue de uma vez as que o rito usa: a busca de issues, a leitura de uma issue ou de um link, a busca de eventos e, para descobrir a organização, as de organizações e projetos.
 
 - **Sem nenhuma:** diga que o MCP do Sentry não está conectado e pare. Se o `.mcp.json` foi alterado com a sessão aberta, a conexão só aparece ao reiniciar o Claude Code e aprovar o servidor. O endereço do servidor remoto termina em `/mcp`; sem o caminho, ele não responde como MCP. Não tente forçar a conexão de dentro da sessão.
 - **Erro de autorização:** a conta logada não vê a organização. Peça ao usuário para refazer o login pelo fluxo que o Claude Code abre, com uma conta que tenha acesso.
@@ -45,7 +45,7 @@ As ferramentas do Sentry vêm de um servidor MCP: o do `.mcp.json` do projeto (`
 
 ## 2. Escolher o erro
 
-Com um link ou um id, leia a issue direto e vá ao passo 3.
+Com um link ou um id, vá direto ao passo 3.
 
 Sem eles, liste pela **Busca**, filtrando pelo trecho que veio no comando, se veio. Mostre uma tabela com o erro, o culprit, os eventos, os usuários e a última vez visto, e marque o que o **Ruído** declara. Pergunte qual investigar e termine o turno: quem escolhe o erro é o usuário, porque frequência não é prioridade.
 
@@ -59,19 +59,19 @@ O culprit aponta arquivo e função; o título costuma trazer o contexto e, num 
 
 Localize no repositório cada quadro do stacktrace que é do projeto e leia o código de verdade antes de concluir qualquer causa.
 
-- **O código lido é o da release do erro.** A tag de release diz qual versão quebrou. Se a `origin/main` já mudou o trecho desde então (`git log` no arquivo), diga o que mudou: o erro pode já estar corrigido.
+- **Compare com a release do erro.** A tag de release diz qual versão quebrou. Se a `origin/main` já mudou o trecho desde então (`git log` no arquivo), diga o que mudou: o erro pode já estar corrigido.
 - **Suba pela pilha.** O ponto onde a exceção estourou raramente é a causa. Um erro dentro do cliente HTTP, do acesso ao banco ou do framework quase sempre nasce em quem chamou, com o dado ou a chamada errada. Investigue o chamador.
 
 ## 5. A causa
 
 Cruze o stacktrace, o código e o contexto, e diga a causa provável com o que a sustenta (o quadro, a linha, o dado do evento). Classifique o erro numa destas:
 
-- **Bug do código:** a corrigir. Siga ao passo 6.
+- **Bug do código:** a corrigir, pelo passo 6.
 - **Falha de um serviço de fora:** a resposta de erro de uma API, de um ERP, de um gateway. O código está certo se trata a falha; a correção, quando há, é tratar melhor (repetir, avisar, registrar sem estourar), e às vezes é só monitorar.
 - **Ruído:** o que o **Ruído** declara, ou um erro que não aponta defeito nenhum. Não é bug; diga por quê.
 - **Sem prova:** quando o código e o evento não fecham uma causa, diga o que falta (um evento com mais contexto, um log, uma reprodução), e não chute.
 
-Feche o turno com a causa, a classificação e a pergunta do que fazer: corrigir, só monitorar ou mexer no Sentry (passo 7).
+Feche o turno com a causa, a classificação e a pergunta do que fazer: corrigir (passo 6), só monitorar ou mexer no Sentry (passo 7). O que o usuário escolher é o próximo passo.
 
 ## 6. A correção
 
