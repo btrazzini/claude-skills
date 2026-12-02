@@ -7,6 +7,7 @@ Cada skill deste catálogo segue as crenças abaixo. Cada uma traz o seu porquê
 - **O projeto decide.** Se a entrega pede aprovação, se o merge é automático, qual comando é o portão: tudo isso é do projeto. *Por quê:* a regra de um projeto deve mudar pela revisão de quem cuida dele, e não por uma atualização de fora.
 - **Sem arquivo, o mais cauteloso.** Um projeto que ainda não declarou nada recebe o padrão que sugere, espera o OK e não faz merge. *Por quê:* o erro de esperar demais custa um clique; o de fazer merge sem querer custa um revert.
 - **A aprovação é de quem pediu, mesmo em modo autônomo.** Quando o projeto pede aprovação, a skill termina o turno na pergunta. O pedido de entregar, ou o resumo de quem abriu a sessão, nunca conta como aprovação. *Por quê:* o modo autônomo puxa para seguir direto, e a aprovação é uma decisão do projeto, e não uma pergunta de rotina.
+- **Mexer num sistema de fora espera o OK.** Resolver, atribuir ou ignorar um erro no Sentry, por exemplo, só acontece com o sim de quem pediu, dado para aquela escrita. *Por quê:* o painel é do time inteiro, e uma issue resolvida por engano some da vista de todos até voltar a quebrar.
 - **Sigilo quando o projeto pede.** Um projeto pode declarar que o conteúdo dos arquivos nunca aparece, nem no chat, nem no commit, nem na PR, e as conferências passam a usar só os nomes. *Por quê:* há projeto em que o conteúdo de um arquivo não pode sair dele, nem num resumo; declarado no projeto, o sigilo vale em toda sessão, sem depender de alguém lembrar de pedir.
 
 ## Uma tarefa, um rastro limpo

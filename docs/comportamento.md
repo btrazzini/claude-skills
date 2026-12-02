@@ -12,6 +12,8 @@ As skills seguem a ordem de uma tarefa, a da tabela de [comandos do README](../R
 
 Quando o trabalho é uma área inteira, o `/tarefa:arquiteto` faz o papel do inicio e entrega pelo pronto ou pelo rascunho. Ele tem documento próprio: [`arquiteto.md`](arquiteto.md).
 
+Quando a tarefa nasce de um erro de produção, o `/tarefa:sentry` investiga o erro no Sentry, pelo MCP do Sentry, e a correção segue o inicio. Escrever no Sentry (resolver, atribuir, ignorar) depende da **Escrita** do projeto.
+
 ## Onde mora cada coisa
 
 ```
@@ -22,8 +24,9 @@ este repositório                                  cada projeto
     skills/inicio/SKILL.md   ──lê no passo 0──▶       rascunho.md  só o que muda no rascunho
     skills/pronto/SKILL.md                            arquivar.md  a limpeza do projeto
     skills/rascunho/SKILL.md                          arquiteto.md o que é do projeto numa rodada
-    skills/arquivar/SKILL.md
+    skills/arquivar/SKILL.md                          sentry.md    a organização e as pistas do Sentry
     skills/arquiteto/SKILL.md
+    skills/sentry/SKILL.md
 ```
 
 Cada skill começa lendo o comportamento da pasta da sessão e, se ela ainda não o tem, o da pasta principal do repositório. Por isso, uma sessão aberta dentro da worktree da tarefa lê o comportamento daquela branch.
@@ -39,6 +42,7 @@ Cada skill começa lendo o comportamento da pasta da sessão e, se ela ainda nã
 | `rascunho` | as mesmas do `pronto`, só com o que muda | segue o `pronto.md` |
 | `arquivar` | Limpeza, Sessões velhas, Regras | `git worktree prune` e a remoção da worktree entregue |
 | `arquiteto` | Fundamentos, Contextos, Donos das peças, Fundação, Áreas, Ângulos, Verificação, Executor, Entrega, Regras | o `CLAUDE.md` como fundamento, um contexto só, os ângulos da skill, o Portão do `pronto.md` como verificação, os subagentes da sessão e uma PR única |
+| `sentry` | Organização, Busca, Pistas, Ruído, Escrita (`confirma` ou `nunca`), Regras | descobre a organização, lista `is:unresolved` pelos mais frequentes e só escreve no Sentry com o OK |
 
 A tabela completa, com o que cada seção quer dizer, está no passo 0 de cada `SKILL.md`. A do `/repositorio:faxinar` está no [README do plugin](../plugins/repositorio/README.md).
 
