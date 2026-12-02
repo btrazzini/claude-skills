@@ -37,6 +37,7 @@ Num projeto que entrega direto, o mesmo `/tarefa:pronto` não pergunta nada: rod
 | `/tarefa:rascunho` | O mesmo que o pronto, mas a PR sobe como rascunho |
 | `/tarefa:arquivar` | Fecha: confere que nada ficou sem entregar, remove a worktree já entregue e arquiva a conversa |
 | `/tarefa:arquiteto` | Cuida de uma área inteira do código, da auditoria à PR ([por que e como](docs/arquiteto.md)) |
+| `/tarefa:sentry` | Investiga um erro de produção do Sentry, do stacktrace ao código, e entrega a correção como uma tarefa |
 | `/repositorio:faxinar` | Varre worktrees, branches e stashes esquecidos, sem perder trabalho ([como](plugins/repositorio/README.md)) |
 
 ## Começar

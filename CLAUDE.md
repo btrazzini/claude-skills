@@ -17,7 +17,8 @@ com os plugins `tarefa` (`plugins/tarefa/`) e `repositorio` (`plugins/repositori
 - **As skills dependem umas das outras.** O `/tarefa:rascunho` lê o `/tarefa:pronto`, e o
   fechamento do pronto chama o `/tarefa:arquivar`, e o `/repositorio:faxinar` limpa o que o arquivar
   deixa. O `/tarefa:arquiteto` segue a partida do `/tarefa:inicio` e entrega pelo pronto, e por
-  isso os números de passo que ele cita do inicio mudam junto. As tabelas de seções do
+  isso os números de passo que ele cita do inicio mudam junto. O `/tarefa:sentry` também cita os
+  passos do inicio, na correção. As tabelas de seções do
   `docs/comportamento.md` e do `plugins/repositorio/README.md` acompanham o passo 0 de cada
   `SKILL.md`.
 - **Um padrão novo muda quem não declarou nada.** Os projetos que usam o plugin seguem o padrão
