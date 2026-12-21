@@ -1,7 +1,7 @@
 ---
 name: rascunho
 description: Entrega a tarefa como PR em rascunho (draft), em qualquer projeto. É o /tarefa:pronto inteiro, com a mesma conferência, o mesmo portão e o mesmo cuidado com o plano; a diferença é que a PR sobe como rascunho, para o revisor saber que o merge ainda espera, e o merge não acontece. Lê .claude/comportamento/pronto.md e, quando existe, .claude/comportamento/rascunho.md, dentro do projeto.
-disable-model-invocation: true
+disable-model-invocation: false
 argument-hint: (sem argumentos)
 ---
 

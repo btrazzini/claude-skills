@@ -1,7 +1,7 @@
 ---
 name: inicio
 description: Abre uma tarefa de programação em qualquer projeto, ou retoma a que já existe. Alinha a branch com a origin/main, prepara a pasta, lê o que o projeto pede, faz o diagnóstico e escreve o plano antes do código. O que é só do projeto mora em .claude/comportamento/inicio.md dentro dele.
-disable-model-invocation: true
+disable-model-invocation: false
 argument-hint: <a tarefa, ou o número da issue>
 ---
 

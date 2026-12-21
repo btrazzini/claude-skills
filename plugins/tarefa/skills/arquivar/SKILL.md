@@ -1,7 +1,7 @@
 ---
 name: arquivar
 description: Fecha a sessão sem deixar sobras, em qualquer projeto. Confere se nada ficou sem entregar, roda a limpeza que o projeto declara e arquiva a conversa. Use quando o usuário pedir para arquivar, inclusive pelo botão "Arquivar" do fechamento do /tarefa:pronto e do /tarefa:rascunho. Remove a worktree e a branch da sessão quando já foram entregues.
-disable-model-invocation: true
+disable-model-invocation: false
 argument-hint: (sem argumentos)
 ---
 

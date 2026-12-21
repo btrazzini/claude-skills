@@ -1,7 +1,7 @@
 ---
 name: faxinar
 description: Faxina faseada e segura do repositório git local (worktrees, branches locais e stashes), com inventário somente leitura, classificação do que pode sair sem perder trabalho e confirmação antes de cada fase. Nunca altera o remoto nem arquivos versionados. O que é só do projeto mora em .claude/comportamento/faxinar.md dentro dele.
-disable-model-invocation: true
+disable-model-invocation: false
 argument-hint: (sem argumentos)
 ---
 
