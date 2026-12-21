@@ -1,7 +1,7 @@
 ---
 name: pronto
 description: Entrega a tarefa em qualquer projeto. Confere o estado, cuida do que o projeto pede antes da entrega, roda o portão, commita, abre a PR e, quando o projeto declara, espera a CI, faz o squash merge e alinha a checkout principal. O que é só do projeto mora em .claude/comportamento/pronto.md dentro dele.
-disable-model-invocation: true
+disable-model-invocation: false
 argument-hint: (sem argumentos)
 ---
 

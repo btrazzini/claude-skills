@@ -1,7 +1,7 @@
 ---
 name: sentry
 description: Investiga um erro de produção reportado no Sentry, pelo MCP do Sentry, em qualquer projeto. Lista os erros, espera o usuário escolher, lê o stacktrace inteiro, cruza com o código e separa bug do código, falha de um serviço de fora e ruído. Quando a causa pede correção, segue o rito do /tarefa:inicio. Escrever no Sentry (resolver, atribuir, ignorar) só com o OK do usuário. O que é só do projeto mora em .claude/comportamento/sentry.md dentro dele.
-disable-model-invocation: true
+disable-model-invocation: false
 argument-hint: <o link, o id ou um trecho do erro, ou nada>
 ---
 

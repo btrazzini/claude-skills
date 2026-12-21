@@ -1,7 +1,7 @@
 ---
 name: arquiteto
 description: Conduz uma rodada de arquiteto numa área do projeto (telas, rotas, pastas ou um assunto), respondendo por design, UX, arquitetura e engenharia em harmonia. Monta um time de subagentes para auditar por ângulos, fecha o contrato com o usuário antes do código e executa em commits de uma PR única, integrando e corrigindo o trabalho do time. O que é só do projeto mora em .claude/comportamento/arquiteto.md dentro dele.
-disable-model-invocation: true
+disable-model-invocation: false
 argument-hint: <a área, e o que incomoda nela>
 ---
 
