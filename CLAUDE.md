@@ -14,9 +14,11 @@ com os plugins `tarefa` (`plugins/tarefa/`) e `repositorio` (`plugins/repositori
 - **A cópia em uso é outra.** As sessões usam o plugin instalado, e não esta pasta. Uma edição aqui
   só vale depois do merge e do `claude plugin update <plugin>@btrazzini`. Para testar antes:
   `claude --plugin-dir plugins/<plugin>`.
-- **As skills dependem umas das outras.** O `/tarefa:rascunho` lê o `/tarefa:pronto`, e o
-  fechamento do pronto chama o `/tarefa:arquivar`, e o `/repositorio:faxinar` limpa o que o arquivar
-  deixa. O `/tarefa:arquiteto` segue a partida do `/tarefa:inicio` e entrega pelo pronto, e por
+- **As skills dependem umas das outras.** O `/tarefa:rascunho` e o
+  `/tarefa:revisar-pronto` leem o `/tarefa:pronto`, e o `/tarefa:revisar-rascunho` lê o
+  revisar-pronto e o rascunho. O revisar-pronto cita os números de passo do pronto, que mudam junto.
+  O fechamento do pronto chama o `/tarefa:arquivar`, e o `/repositorio:faxinar` limpa o que o
+  arquivar deixa. O `/tarefa:arquiteto` segue a partida do `/tarefa:inicio` e entrega pelo pronto, e por
   isso os números de passo que ele cita do inicio mudam junto. O `/tarefa:sentry` também cita os
   passos do inicio, na correção. As tabelas de seções do
   `docs/comportamento.md` e do `plugins/repositorio/README.md` acompanham o passo 0 de cada
