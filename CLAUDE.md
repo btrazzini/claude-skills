@@ -15,8 +15,8 @@ com os plugins `tarefa` (`plugins/tarefa/`) e `repositorio` (`plugins/repositori
   só vale depois do merge e do `claude plugin update <plugin>@btrazzini`. Para testar antes:
   `claude --plugin-dir plugins/<plugin>`.
 - **As skills dependem umas das outras.** O `/tarefa:rascunho` e o
-  `/tarefa:revisar-pronto` leem o `/tarefa:pronto`, e o `/tarefa:revisar-rascunho` lê o
-  revisar-pronto e o rascunho. O revisar-pronto cita os números de passo do pronto, que mudam junto.
+  `/tarefa:pronto-revisar` leem o `/tarefa:pronto`, e o `/tarefa:rascunho-revisar` lê o
+  pronto-revisar e o rascunho. O pronto-revisar cita os números de passo do pronto, que mudam junto.
   O fechamento do pronto chama o `/tarefa:arquivar`, e o `/repositorio:faxinar` limpa o que o
   arquivar deixa. O `/tarefa:arquiteto` segue a partida do `/tarefa:inicio` e entrega pelo pronto, e por
   isso os números de passo que ele cita do inicio mudam junto. O `/tarefa:sentry` também cita os

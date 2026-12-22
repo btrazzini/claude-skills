@@ -1,5 +1,5 @@
 ---
-name: revisar-pronto
+name: pronto-revisar
 description: Faz o double check de todos os arquivos editados na tarefa, corrige o que achar e entrega pelo /tarefa:pronto, em qualquer projeto. É uma releitura na própria sessão, sem subagentes e sem /code-review. Use quando o usuário pedir para revisar ou fazer double check dos arquivos editados e entregar. Lê o .claude/comportamento/pronto.md do projeto.
 disable-model-invocation: false
 argument-hint: (sem argumentos)

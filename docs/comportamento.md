@@ -8,7 +8,7 @@ As skills seguem a ordem de uma tarefa, a da tabela de [comandos do README](../R
 
 - **Ao abrir,** o `/tarefa:inicio` alinha a branch com a `origin/main`, prepara a pasta, lê o que o projeto manda ler e escreve o plano. Se ele espera o seu OK ou segue direto é a **Aprovação**. A conversa ganha um título como `Admin · Ações no topo do card`.
 - **Ao entregar,** o `/tarefa:pronto` roda o **Portão**, abre a PR e, quando o **Merge** deixa, faz o squash merge e alinha a pasta principal. O `/tarefa:rascunho` faz o mesmo, mas a PR sobe como rascunho, para o revisor saber que o merge ainda espera.
-- **Ao entregar com releitura,** o `/tarefa:revisar-pronto` e o `/tarefa:revisar-rascunho` releem antes todos os arquivos editados, corrigem o que acharem e seguem para a entrega de mesmo nome. Eles não têm arquivo próprio: valem o `pronto.md` e o `rascunho.md`.
+- **Ao entregar com releitura,** o `/tarefa:pronto-revisar` e o `/tarefa:rascunho-revisar` releem antes todos os arquivos editados, corrigem o que acharem e seguem para a entrega de mesmo nome. Eles não têm arquivo próprio: valem o `pronto.md` e o `rascunho.md`.
 - **Ao fechar,** o `/tarefa:arquivar` confere se nada ficou sem entregar, roda a **Limpeza** do projeto, remove a worktree e a branch já entregues e arquiva a conversa.
 
 Quando o trabalho é uma área inteira, o `/tarefa:arquiteto` faz o papel do inicio e entrega pelo pronto ou pelo rascunho. Ele tem documento próprio: [`arquiteto.md`](arquiteto.md).
@@ -25,8 +25,8 @@ este repositório                                  cada projeto
     skills/inicio/SKILL.md   ──lê no passo 0──▶       rascunho.md  só o que muda no rascunho
     skills/pronto/SKILL.md                            arquivar.md  a limpeza do projeto
     skills/rascunho/SKILL.md                          arquiteto.md o que é do projeto numa rodada
-    skills/revisar-pronto/SKILL.md                    sentry.md    a organização e as pistas do Sentry
-    skills/revisar-rascunho/SKILL.md
+    skills/pronto-revisar/SKILL.md                    sentry.md    a organização e as pistas do Sentry
+    skills/rascunho-revisar/SKILL.md
     skills/arquivar/SKILL.md
     skills/arquiteto/SKILL.md
     skills/sentry/SKILL.md
